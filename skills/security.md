@@ -17,7 +17,7 @@ The contracts here hold no funds, but the wallet shows users the balances, deleg
 
 ## On-Chain Trust Boundaries
 
-- A lens must stay stateless and permissionless: no storage writes, ownership, value transfer, `delegatecall`, or `selfdestruct`. Any of these turns a read helper into something that can hold or move funds and needs a design discussion first.
+- A lens must stay stateless and permissionless: no storage writes, ownership, `payable` function, value transfer, `delegatecall`, or `selfdestruct`. Any of these turns a read helper into something that can hold or move funds and needs a design discussion first.
 - The system contract and precompile addresses are fixed constants. Never take a call target from a caller-supplied argument.
 - Values read from validators (monikers, commission) are attacker-controlled input for the wallet. Pass them through unmodified; do not interpret them on-chain.
 - A value shown to users must not silently wrap or truncate. Narrowing casts are guarded or saturate; divisions guard a zero denominator.

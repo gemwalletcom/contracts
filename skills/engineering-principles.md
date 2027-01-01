@@ -20,11 +20,10 @@ Use for every code change. Review criteria live in [Code Review](code-review.md)
 
 ## Read-Lens Rules
 
-- Lenses are stateless and permissionless: no storage writes, no owner, no `payable`, no `selfdestruct` or `delegatecall`. Fixed protocol addresses are constants.
+- Lenses are stateless and permissionless, call only fixed addresses, and never wrap or truncate a value; [Security](security.md#on-chain-trust-boundaries) owns those rules.
 - Every loop needs a bound the caller or a constant controls. A lens that iterates an unbounded on-chain list will exceed node `eth_call` gas limits as the list grows; paginate or cap it.
 - Return fully populated structs in a stable field order. Appending, reordering, or retyping a field changes the ABI; see [Consumers](project-overview.md#consumers).
 - When trimming a memory array with `mstore`, the new length must not exceed the allocated length.
-- Guard every division whose denominator comes from chain state, and saturate instead of truncating when casting a computed value down.
 - Report missing data as zero values or an omitted entry, consistently with the function's existing behavior. A revert in one validator's read should not be introduced where the function currently returns partial results.
 
 ## Abstractions Must Earn Their Place
